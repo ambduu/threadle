@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Threadle — a daily path puzzle</title>
+  <meta name="description" content="Thread one line through every square, hitting the numbers in order. A new puzzle every day.">
+  <meta property="og:title" content="Threadle — a daily path puzzle">
+  <meta property="og:description" content="Thread one line through every square, hitting the numbers in order. New puzzle every day.">
+  <meta name="theme-color" content="#16161d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧵</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button class="icon-btn" id="btn-help" aria-label="How to play">?</button>
+    <h1>Threadle<span class="logo-dot"></span></h1>
+    <button class="icon-btn" id="btn-stats" aria-label="Statistics">▥</button>
+  </header>
+
+  <main>
+    <div class="meta">
+      <span id="puzzle-label">#1</span>
+      <span id="timer" aria-live="off">0:00</span>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Puzzle grid"></div>
+    </div>
+
+    <p class="hint" id="hint">Start at <b>1</b> and drag through every square.</p>
+
+    <div class="controls">
+      <button class="btn" id="btn-undo">Undo</button>
+      <button class="btn" id="btn-reset">Clear</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    New puzzle every day at midnight ·
+    <a href="https://github.com/ambduu/threadle" target="_blank" rel="noopener">Open source on GitHub ★</a>
+  </footer>
+
+  <dialog id="dlg-help" class="dlg">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li>Draw <b>one line</b> that passes through <b>every square</b> once.</li>
+      <li>Start at <b>1</b> and visit the numbers <b>in order</b>.</li>
+      <li>Finish on the <b>highest number</b>.</li>
+    </ol>
+    <p class="small">Drag with your finger or mouse. Drag backwards or tap a square on your line to undo.
+      Puzzles are smallest on Monday and biggest at the weekend.</p>
+    <form method="dialog"><button class="btn primary">Let's go</button></form>
+  </dialog>
+
+  <dialog id="dlg-win" class="dlg">
+    <div class="confetti" aria-hidden="true">🧵</div>
+    <h2 id="win-title">Solved!</h2>
+    <p class="big-time" id="win-time">0:00</p>
+    <div class="stat-row" id="win-stats"></div>
+    <button class="btn primary" id="btn-share">Share result</button>
+    <p class="small" id="share-note" hidden>Copied to clipboard</p>
+    <p class="small">Next Threadle in <b id="countdown">--:--:--</b></p>
+    <form method="dialog"><button class="btn ghost">Close</button></form>
+  </dialog>
+
+  <dialog id="dlg-stats" class="dlg">
+    <h2>Statistics</h2>
+    <div class="stat-row" id="stats-body"></div>
+    <form method="dialog"><button class="btn primary">Close</button></form>
+  </dialog>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
